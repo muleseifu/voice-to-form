@@ -54,7 +54,14 @@ export default function FillingForm() {
   ];
 
   return (
-    <main>
+    <main className="min-h-screen bg-gray-50 text-gray-900">
+      <button
+  type="button"
+  className="fixed top-6 right-8 z-50 bg-indigo-600 text-white px-5 py-3 rounded-full shadow-lg hover:bg-indigo-700 transition cursor-pointer"
+  style={{ minWidth: 48 }}
+>
+  <span role="img" aria-label="microphone">🎤</span> Voice Fill
+</button>  
       <div className="mx-auto max-w-5xl p-6">
         <header className="mb-8">
           <h1 className="text-3xl font-bold">Universal Service Application Form</h1>
