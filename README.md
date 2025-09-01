@@ -54,7 +54,7 @@ voice-to-form/
     public/
     package.json
     vite.config.js
-    README.md
+README.md
 ```
 
 ## Technologies Used
