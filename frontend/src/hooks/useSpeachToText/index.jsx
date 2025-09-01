@@ -19,16 +19,55 @@ const useSpeechToText = () => {
         recognition.continuous = options.continuous || false
 
         if("webkitSpeechGrammarList" in window){
-            const grammar = ""
+            const grammar = "#JSGF V1.0; grammar punctuation; public <punc> = . | , | ? | ! | : | ; | - | -- | ( | ) | [ | ] | { | } | ' | \" | … | @ | # | $ | % | & | * | + | = | < | > | / | \\ | | ^ | _ | ` | ~ ;";
+
+            const speechRecognitionList = new window.webkitSpeechGrammarList()
+            speechRecognitionList.addFromString(grammar, 1)
+            recognition.grammars = speechRecognitionList
+
 
         }
+
+        recognition.onresult = (event) =>{
+            let text = ""
+            for (let i=0; i<event.results.length; i++) {
+                text += event.results[i][0].transcript
+            }
+            setTranscript(text)
+        }
+        recognition.onerror = (event) =>{
+            console.error("Speech recognition error: ", event.error)
+        }
+
+        recognition.onend = ()=>{
+            setIsListening(false)
+            setTranscript("")
+        }
+        return () =>{
+            recognition.stop()
+        }
     }, [])
-    return(
-        <div>
-        
-        
-        </div>
-    )
+
+    const startListening = () =>{
+        if(recognitionRef.current && isListening){
+            recognitionRef.curren.stop()
+            setIsListening(false)
+        }
+    }
+
+    
+    const stopListening = () =>{
+        if(recognitionRef.current && !isListening){
+            recognitionRef.curren.start()
+            setIsListening(true)
+        }
+    }
+    return{
+        isListening,
+        transcript,
+        startListening,
+        stopListening
+    }
 }
 
 export default useSpeechToText
