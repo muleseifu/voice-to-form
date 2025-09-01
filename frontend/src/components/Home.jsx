@@ -14,7 +14,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-indigo-50 to-white text-gray-800">
+    <div>
       {/* 🔹 Intro Section */}
       <section className="text-center py-16 px-6">
         <h1 className="text-4xl font-extrabold text-indigo-600 mb-4">

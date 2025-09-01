@@ -1,12 +1,5 @@
 import React, { useMemo, useState } from "react";
 
-// ✅ A comprehensive, realistic service-application form that demonstrates nearly every common HTML input type
-// You can drop this component into a Vite + React project with Tailwind CSS enabled.
-// - Uses semantic <fieldset>/<legend> groups for accessibility
-// - Provides helpful labels, placeholders, aria, and HTML validation attributes
-// - Shows a live JSON preview of the form values for testing
-// - No external deps required
-
 export default function FillingForm() {
   const [data, setData] = useState({});
 
@@ -61,7 +54,7 @@ export default function FillingForm() {
   ];
 
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900">
+    <main>
       <div className="mx-auto max-w-5xl p-6">
         <header className="mb-8">
           <h1 className="text-3xl font-bold">Universal Service Application Form</h1>
