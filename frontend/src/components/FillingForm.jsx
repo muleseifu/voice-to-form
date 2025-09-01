@@ -327,7 +327,10 @@ export default function FillingForm() {
               </div>
               <div className="grid gap-2 md:col-span-2">
                 <label htmlFor="birthCertificateNumber" className="font-medium">Birth Certificate Number (optional)</label>
-                <input id="birthCertificateNumber" name="birthCertificateNumber" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="birthCertificateNumber"
+                onFocus={() => setFocusedField("birthCertificateNumber")}
+                value={data.birthCertificateNumber || ""}
+                name="birthCertificateNumber" onChange={onChange} className="rounded-xl border p-3" />
               </div>
             </div>
           </fieldset>
@@ -338,11 +341,17 @@ export default function FillingForm() {
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               <div className="grid gap-2">
                 <label htmlFor="occupation" className="font-medium">Occupation</label>
-                <input id="occupation" name="occupation" onChange={onChange} placeholder="Software Engineer" className="rounded-xl border p-3" />
+                <input id="occupation"
+                value={data.occupation || ""}
+                onFocus={() => setFocusedField("occupation")}
+                name="occupation" onChange={onChange} placeholder="Software Engineer" className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="employer" className="font-medium">Employer / School</label>
-                <input id="employer" name="employer" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="employer"
+                onFocus={() => setFocusedField("employer")}
+                value={data.employer || ""}
+                name="employer" onChange={onChange} className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="employmentStatus" className="font-medium">Employment Status</label>
@@ -394,15 +403,22 @@ export default function FillingForm() {
               </div>
               <div className="grid gap-2">
                 <label htmlFor="intendedStayMonths" className="font-medium">Intended Stay (months)</label>
-                <input id="intendedStayMonths" name="intendedStayMonths" type="number" min={0} max={60} onChange={onChange} className="rounded-xl border p-3" />
+                <input id="intendedStayMonths"
+                onFocus={() => setFocusedField("intendedStayMonths")}
+                value={data.intendedStayMonths || ""}
+                name="intendedStayMonths" type="number" min={0} max={60} onChange={onChange} className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="travelDate" className="font-medium">Intended Travel Date</label>
-                <input id="travelDate" name="travelDate" type="date" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="travelDate"
+                name="travelDate" type="date" onChange={onChange} className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2 md:col-span-2">
                 <label htmlFor="previousCountries" className="font-medium">Countries Visited in Last 5 Years (comma separated)</label>
-                <input id="previousCountries" name="previousCountries" onChange={onChange} placeholder="Kenya, Germany, India" className="rounded-xl border p-3" />
+                <input id="previousCountries" 
+                onFocus={() => setFocusedField("previousCountries")}
+                value={data.previousCountries || ""}
+                name="previousCountries" onChange={onChange} placeholder="Kenya, Germany, India" className="rounded-xl border p-3" />
               </div>
             </div>
           </fieldset>
@@ -413,15 +429,28 @@ export default function FillingForm() {
             <div className="mt-4 grid gap-4 md:grid-cols-3">
               <div className="grid gap-2">
                 <label htmlFor="emgName" className="font-medium">Full Name</label>
-                <input id="emgName" name="emgName" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="emgName"
+                onFocus={() => setFocusedField("emgName")}
+                value={data.emgName || ""}
+                name="emgName" onChange={onChange} className="rounded-xl border p-3"
+                placeholder="Full Name"
+                />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="emgRelation" className="font-medium">Relationship</label>
-                <input id="emgRelation" name="emgRelation" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="emgRelation"
+                onFocus={() => setFocusedField("emgRelation")}
+                value={data.emgRelation || ""}
+                placeholder="e.g. Spouse, Parent"
+                name="emgRelation" onChange={onChange} className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="emgPhone" className="font-medium">Phone</label>
-                <input id="emgPhone" name="emgPhone" type="tel" inputMode="tel" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="emgPhone"
+                onFocus={() => setFocusedField("emgPhone")}
+                value={data.emgPhone || ""}
+                placeholder="+251 9XX XXX XXX"
+                name="emgPhone" type="tel" inputMode="tel" onChange={onChange} className="rounded-xl border p-3" />
               </div>
             </div>
           </fieldset>
@@ -449,7 +478,10 @@ export default function FillingForm() {
             <div className="mt-4 grid gap-4 md:grid-cols-3">
               <div className="grid gap-2 md:col-span-3">
                 <label htmlFor="bio" className="font-medium">Additional Notes / Bio</label>
-                <textarea id="bio" name="bio" rows={3} onChange={onChange} placeholder="Anything we should know..." className="rounded-xl border p-3" />
+                <textarea id="bio"
+                onFocus={() => setFocusedField("bio")}
+                value={data.bio || ""}
+                name="bio" rows={3} onChange={onChange} placeholder="Anything we should know..." className="rounded-xl border p-3" />
               </div>
 
               <div className="grid gap-2">
@@ -494,12 +526,18 @@ export default function FillingForm() {
 
               <div className="grid gap-2">
                 <label htmlFor="website" className="font-medium">Personal Website (optional)</label>
-                <input id="website" name="website" type="url" inputMode="url" placeholder="https://example.com" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="website"
+                onFocus={() => setFocusedField("website")}
+                value={data.website || ""}
+                name="website" type="url" inputMode="url" placeholder="https://example.com" onChange={onChange} className="rounded-xl border p-3" />
               </div>
 
               <div className="grid gap-2">
                 <label htmlFor="username" className="font-medium">Account Username</label>
-                <input id="username" name="username" autoComplete="username" onChange={onChange} placeholder="yourname" className="rounded-xl border p-3" />
+                <input id="username"
+                onFocus={() => setFocusedField("username")}
+                value={data.username || ""}
+                name="username" autoComplete="username" onChange={onChange} placeholder="yourname" className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="password" className="font-medium">Account Password</label>
@@ -540,7 +578,10 @@ export default function FillingForm() {
               <div className="grid gap-2 md:grid-cols-2">
                 <div className="grid gap-2">
                   <label htmlFor="signatureName" className="font-medium">Typed Signature (Full Name)</label>
-                  <input id="signatureName" name="signatureName" onChange={onChange} placeholder="Full legal name" className="rounded-xl border p-3" />
+                  <input id="signatureName"
+                  onFocus={() => setFocusedField("signatureName")}
+                  value={data.signatureName || ""}
+                  name="signatureName" onChange={onChange} placeholder="Full legal name" className="rounded-xl border p-3" />
                 </div>
                 <div className="grid gap-2">
                   <label htmlFor="signatureDate" className="font-medium">Signature Date</label>
@@ -556,11 +597,17 @@ export default function FillingForm() {
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               <div className="grid gap-2">
                 <label htmlFor="cardName" className="font-medium">Name on Card</label>
-                <input id="cardName" name="cardName" onChange={onChange} autoComplete="cc-name" className="rounded-xl border p-3" />
+                <input id="cardName"
+                onFocus={() => setFocusedField("cardName")}
+                value={data.cardName || ""}
+                name="cardName" onChange={onChange} autoComplete="cc-name" className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="cardNumber" className="font-medium">Card Number</label>
-                <input id="cardNumber" name="cardNumber" inputMode="numeric" autoComplete="cc-number" pattern="[0-9]{13,19}" placeholder="4111 1111 1111 1111" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="cardNumber"
+                onFocus={() => setFocusedField("cardNumber")}
+                value={data.cardNumber || ""}
+                name="cardNumber" inputMode="numeric" autoComplete="cc-number" pattern="[0-9]{13,19}" placeholder="4111 1111 1111 1111" onChange={onChange} className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="cardExpiry" className="font-medium">Expiry</label>
@@ -568,7 +615,10 @@ export default function FillingForm() {
               </div>
               <div className="grid gap-2">
                 <label htmlFor="cardCvc" className="font-medium">CVC</label>
-                <input id="cardCvc" name="cardCvc" inputMode="numeric" pattern="[0-9]{3,4}" autoComplete="cc-csc" placeholder="123" onChange={onChange} className="rounded-xl border p-3 w-28" />
+                <input id="cardCvc" 
+                onFocus={() => setFocusedField("cardCvc")}
+                value={data.cardCvc || ""}
+                name="cardCvc" inputMode="numeric" pattern="[0-9]{3,4}" autoComplete="cc-csc" placeholder="123" onChange={onChange} className="rounded-xl border p-3 w-28" />
               </div>
               <div className="grid gap-2 md:col-span-2">
                 <label htmlFor="billingAddress" className="font-medium">Billing Address (if different)</label>
