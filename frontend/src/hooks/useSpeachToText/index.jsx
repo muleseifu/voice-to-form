@@ -9,9 +9,20 @@ const useSpeechToText = () => {
 
     useEffect(()=>{
         if (!(webkitSpeechRecognition in window)) {
-            console.error("Web speech api is not working")
+            console.error("Web speech api is not supported")
+            return
         }
-    })
+        recognitionRef.current = new window.webkitSpeechRecognition()
+        const recognition = recognitionRef.current
+        recognition.interimResults = options.interimResults || true
+        recognition.lang = options.lang || "en-US"
+        recognition.continuous = options.continuous || false
+
+        if("webkitSpeechGrammarList" in window){
+            const grammar = ""
+
+        }
+    }, [])
     return(
         <div>
         
