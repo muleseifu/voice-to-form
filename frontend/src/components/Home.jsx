@@ -1,8 +1,15 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import VoiceInputButton from "./VoiceInputButton.jsx";
+
+
 
 export default function Home() {
   const [formData, setFormData] = useState({ name: "", email: "" });
+  const [listening, setListening] = useState(false);
+  const [buttonText, setButtonText] = useState("Start Listening");
+  const focusedFieldRef = useRef(null);
+  const recognitionRef = useRef(null);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -13,8 +20,65 @@ export default function Home() {
     console.log("Form Submitted:", formData);
   };
 
+  const setFocusedField = (field) => {
+    focusedFieldRef.current = field;
+  };
+
+  const startListening = () => {
+    if (listening) {
+      if (recognitionRef.current) {
+        recognitionRef.current.stop();
+      }
+      setListening(false);
+      setButtonText("Start Listening");
+      return;
+    }
+    if (!("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
+      alert("Speech Recognition API not supported in this browser.");
+      return;
+    }
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+
+
+
+      if (focusedFieldRef.current) {
+        setFormData((prev) => ({ ...prev, [focusedFieldRef.current]: transcript }));
+      }
+      setListening(false);
+      setButtonText("Start Listening");
+    };
+    recognition.onend = () => {
+      setListening(false);
+      setButtonText("Start Listening");
+    };
+    recognition.onerror = () => {
+      setListening(false);
+      setButtonText("Start Listening");
+    };
+    recognitionRef.current = recognition;
+    setListening(true);
+    setButtonText("Listening...");
+    recognition.start();
+  };
+
   return (
     <div>
+      {/* Voice Button */}
+      <button
+        type="button"
+        className="fixed top-6 right-8 z-50 bg-indigo-600 text-white px-5 py-3 rounded-full shadow-lg hover:bg-indigo-700 transition cursor-pointer"
+        style={{ minWidth: 48 }}
+        onClick={startListening}
+      >
+        <span role="img" aria-label="microphone">🎤</span> {buttonText}
+      </button>
+
       {/* 🔹 Intro Section */}
       <section className="text-center py-16 px-6">
         <h1 className="text-4xl font-extrabold text-indigo-600 mb-4">
@@ -52,6 +116,7 @@ export default function Home() {
             placeholder="Your Name"
             value={formData.name}
             onChange={handleChange}
+            onFocus={() => setFocusedField("name")}
             className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500"
           />
           <input
@@ -60,6 +125,7 @@ export default function Home() {
             placeholder="Your Email"
             value={formData.email}
             onChange={handleChange}
+            onFocus={() => setFocusedField("email")}
             className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500"
           />
           <button
