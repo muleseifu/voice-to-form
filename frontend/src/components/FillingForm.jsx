@@ -1,14 +1,14 @@
-import React, { useMemo, useState } from "react";
-
+import React, { useMemo, useState, useRef } from "react";
+import VoiceInputButton from "./VoiceInputButton";
 export default function FillingForm() {
   const [data, setData] = useState({});
+  const [listening, setListening] = useState(false);
+  const [buttonText, setButtonText] = useState("Start Listening");
 
   const onChange = (e) => {
     const { name, type, value, checked, files, multiple } = e.target;
     let val = value;
-
     if (type === "checkbox") {
-      // Handle single checkbox vs. checkbox groups
       if (e.target.dataset.group === "true") {
         const prev = new Set(data[name] || []);
         checked ? prev.add(value) : prev.delete(value);
@@ -17,17 +17,14 @@ export default function FillingForm() {
         val = checked;
       }
     }
-
     if (type === "file") {
       val = multiple ? Array.from(files).map((f) => f.name) : files?.[0]?.name || "";
     }
-
     setData((d) => ({ ...d, [name]: val }));
   };
 
   const onSubmit = (e) => {
     e.preventDefault();
-    // In real apps, you would send `data` to your API here.
     alert("Submitted! Check the JSON preview for values.");
   };
 
@@ -53,15 +50,58 @@ export default function FillingForm() {
     { value: "driver_license", label: "Driver's License" },
   ];
 
+  const recognitionRef = useRef(null);
+  const startListening = () => {
+    if (listening) {
+      // Stop listening if already listening
+      if (recognitionRef.current) {
+        recognitionRef.current.stop();
+      }
+      setListening(false);
+      setButtonText("Start Listening");
+      return;
+    }
+    if (!("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
+      alert("Speech Recognition API not supported in this browser.");
+      return;
+    }
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      if (focusedField) {
+        setData((d) => ({ ...d, [focusedField]: transcript }));
+      }
+      setListening(false);
+      setButtonText("Start Listening");
+    };
+    recognition.onend = () => {
+      setListening(false);
+      setButtonText("Start Listening");
+    };
+    recognition.onerror = () => {
+      setListening(false);
+      setButtonText("Start Listening");
+    };
+    recognitionRef.current = recognition;
+    setListening(true);
+    setButtonText("Listening...");
+    recognition.start();
+  };
+  const [focusedField, setFocusedField] = useState(null);
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900">
-      <button
-  type="button"
-  className="fixed top-6 right-8 z-50 bg-indigo-600 text-white px-5 py-3 rounded-full shadow-lg hover:bg-indigo-700 transition cursor-pointer"
-  style={{ minWidth: 48 }}
->
-  <span role="img" aria-label="microphone">🎤</span> Voice Fill
-</button>  
+        <button
+          type="button"
+          className="fixed top-6 right-8 z-50 bg-indigo-600 text-white px-5 py-3 rounded-full shadow-lg hover:bg-indigo-700 transition cursor-pointer"
+          style={{ minWidth: 48 }}
+          onClick={startListening}
+        >
+          <span role="img" aria-label="microphone">🎤</span> {buttonText}
+        </button>
       <div className="mx-auto max-w-5xl p-6">
         <header className="mb-8">
           <h1 className="text-3xl font-bold">Universal Service Application Form</h1>
@@ -77,7 +117,17 @@ export default function FillingForm() {
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               <div className="grid gap-2">
                 <label htmlFor="givenName" className="font-medium">Given Name(s)</label>
-                <input id="givenName" name="givenName" onChange={onChange} required autoComplete="given-name" placeholder="Abebe" className="rounded-xl border p-3" />
+        <input
+          id="givenName"
+          name="givenName"
+          value={data.givenName || ""}
+          onChange={onChange}
+          onFocus={() => setFocusedField("givenName")}
+          required
+          autoComplete="given-name"
+          placeholder="Abebe"
+          className="rounded-xl border p-3"
+        />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="familyName" className="font-medium">Family Name</label>
