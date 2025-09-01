@@ -6,6 +6,12 @@ export default function FillingForm() {
   const [data, setData] = useState({});
   const [listening, setListening] = useState(false);
   const [buttonText, setButtonText] = useState("Start Listening");
+  const focusedFieldRef = useRef(null);
+  const recognitionRef = useRef(null);
+  const setFocusedField = (field) => {
+    focusedFieldRef.current = field;
+  };
+  
 
   const onChange = (e) => {
     const { name, type, value, checked, files, multiple } = e.target;
@@ -52,7 +58,6 @@ export default function FillingForm() {
     { value: "driver_license", label: "Driver's License" },
   ];
 
-  const recognitionRef = useRef(null);
   const startListening = () => {
     if (listening) {
       // Stop listening if already listening
@@ -74,8 +79,9 @@ export default function FillingForm() {
     recognition.maxAlternatives = 1;
     recognition.onresult = (event) => {
       const transcript = event.results[0][0].transcript;
-      if (focusedField) {
-        setData((d) => ({ ...d, [focusedField]: transcript }));
+      // Always use focusedFieldRef.current for the field
+      if (focusedFieldRef.current) {
+        setData((d) => ({ ...d, [focusedFieldRef.current]: transcript }));
       }
       setListening(false);
       setButtonText("Start Listening");
@@ -93,7 +99,7 @@ export default function FillingForm() {
     setButtonText("Listening...");
     recognition.start();
   };
-  const [focusedField, setFocusedField] = useState(null);
+  // Remove unused focusedField state
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900">
         <button
@@ -133,11 +139,29 @@ export default function FillingForm() {
               </div>
               <div className="grid gap-2">
                 <label htmlFor="familyName" className="font-medium">Family Name</label>
-                <input id="familyName" name="familyName" onChange={onChange} required autoComplete="family-name" placeholder="Kebede" className="rounded-xl border p-3" />
+                <input
+                  id="familyName"
+                  name="familyName"
+                  value={data.familyName || ""}
+                  onChange={onChange}
+                  onFocus={() => setFocusedField("familyName")}
+                  required
+                  autoComplete="family-name"
+                  placeholder="Kebede"
+                  className="rounded-xl border p-3"
+                />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="otherNames" className="font-medium">Other Names / Alias (optional)</label>
-                <input id="otherNames" name="otherNames" onChange={onChange} placeholder="Optional aliases" className="rounded-xl border p-3" />
+                <input 
+                id="otherNames" 
+                name="otherNames" 
+                value={data.otherNames || ""}
+                onChange={onChange} 
+                onFocus={() => setFocusedField("otherNames")}
+                placeholder="Optional aliases" 
+                autoComplete="additional-name"
+                className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="dob" className="font-medium">Date of Birth</label>
@@ -145,7 +169,15 @@ export default function FillingForm() {
               </div>
               <div className="grid gap-2">
                 <label htmlFor="pob" className="font-medium">Place of Birth (City, Country)</label>
-                <input id="pob" name="pob" onChange={onChange} placeholder="Addis Ababa, Ethiopia" className="rounded-xl border p-3" />
+                <input 
+                id="pob" 
+                name="pob" 
+                value={data.pob || ""}
+                onChange={onChange} 
+                onFocus={() => setFocusedField("pob")}
+                placeholder="Addis Ababa, Ethiopia" 
+                autoComplete="address-level2"
+                className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label className="font-medium">Sex</label>
@@ -163,7 +195,9 @@ export default function FillingForm() {
                 </div>
               </div>
               <div className="grid gap-2">
-                <label htmlFor="maritalStatus" className="font-medium">Marital Status</label>
+                <label 
+                htmlFor="maritalStatus" 
+                className="font-medium">Marital Status</label>
                 <select id="maritalStatus" name="maritalStatus" onChange={onChange} className="rounded-xl border p-3">
                   <option value="">Select...</option>
                   <option>Single</option>
@@ -190,31 +224,59 @@ export default function FillingForm() {
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               <div className="grid gap-2">
                 <label htmlFor="email" className="font-medium">Email</label>
-                <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" onChange={onChange} required className="rounded-xl border p-3" />
+                <input 
+                id="email" 
+                onChange={onChange}
+                onFocus={() => setFocusedField("email")}
+                value={data.email || ""}
+                name="email" 
+                type="email" 
+                autoComplete="email" 
+                placeholder="you@example.com" 
+                 
+                required className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="phone" className="font-medium">Primary Phone</label>
-                <input id="phone" name="phone" type="tel" inputMode="tel" placeholder="+251 9XX XXX XXX" onChange={onChange} required className="rounded-xl border p-3" />
+                <input id="phone"
+                onFocus={() => setFocusedField("phone")}
+                value={data.phone || ""}
+                name="phone" type="tel" inputMode="tel" placeholder="+251 9XX XXX XXX" onChange={onChange} required className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2 md:col-span-2">
                 <label htmlFor="address1" className="font-medium">Address Line 1</label>
-                <input id="address1" name="address1" autoComplete="address-line1" onChange={onChange} placeholder="House/Building, Street" className="rounded-xl border p-3" />
+                <input id="address1"
+                onFocus={() => setFocusedField("address1")}
+                value={data.address1 || ""}
+                name="address1" autoComplete="address-line1" onChange={onChange} placeholder="House/Building, Street" className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2 md:col-span-2">
                 <label htmlFor="address2" className="font-medium">Address Line 2 (optional)</label>
-                <input id="address2" name="address2" autoComplete="address-line2" onChange={onChange} placeholder="Neighborhood, Apartment, etc." className="rounded-xl border p-3" />
+                <input id="address2"
+                onFocus={() => setFocusedField("address2")}
+                value={data.address2 || ""}
+                name="address2" autoComplete="address-line2" onChange={onChange} placeholder="Neighborhood, Apartment, etc." className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="city" className="font-medium">City</label>
-                <input id="city" name="city" autoComplete="address-level2" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="city"
+                onFocus={() => setFocusedField("city")}
+                value={data.city || ""}
+                name="city" autoComplete="address-level2" onChange={onChange} className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="state" className="font-medium">State/Region</label>
-                <input id="state" name="state" autoComplete="address-level1" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="state"
+                onFocus={() => setFocusedField("state")}
+                value={data.state || ""}
+                name="state" autoComplete="address-level1" onChange={onChange} className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="postal" className="font-medium">Postal/ZIP Code</label>
-                <input id="postal" name="postal" inputMode="numeric" pattern="[0-9]{4,10}" placeholder="e.g. 1000" onChange={onChange} className="rounded-xl border p-3" />
+                <input id="postal"
+                onFocus={() => setFocusedField("postal")}
+                value={data.postal || "" }
+                name="postal" inputMode="numeric" pattern="[0-9]{4,10}" placeholder="e.g. 1000" onChange={onChange} className="rounded-xl border p-3" />
               </div>
               <div className="grid gap-2">
                 <label htmlFor="residenceCountry" className="font-medium">Country of Residence</label>
@@ -246,6 +308,8 @@ export default function FillingForm() {
                 <input
                   id="idNumber"
                   name="idNumber"
+                  onFocus={() => setFocusedField("idNumber")}
+                  value={data.idNumber || ""}
                   onChange={onChange}
                   placeholder="AA1234567"
                   pattern="[A-Za-z0-9]{6,12}"
